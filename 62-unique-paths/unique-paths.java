@@ -1,15 +1,22 @@
 class Solution {
-    public int helper(int[][]dp, int m,int n, int i, int j){
-        if(i>=m||j>=n)return 0;
-        if(i==m-1&&j==n-1)return 1;
-        if(dp[i][j]!=-1)return dp[i][j];
-        return dp[i][j]=helper(dp,m,n,i+1,j)+helper(dp,m,n,i,j+1);
-    }
     public int uniquePaths(int m, int n) {
         int[][] dp = new int[m][n];
+        dp[0][0]=1;
         for(int i=0;i<m;i++){
-            Arrays.fill(dp[i],-1);
+            for(int j=0;j<n;j++){
+                if(i==0 && j==0)continue;
+                int up=0;
+                int down=0;
+                if(i>0){
+                    up=dp[i-1][j];
+                }
+                if(j>0){
+                    down=dp[i][j-1];
+                }
+                dp[i][j]=up+down;
+            }
+            
         }
-        return helper(dp,m,n,0,0);
+        return dp[m-1][n-1];
     }
 }
